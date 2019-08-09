@@ -27,7 +27,7 @@ GetDepthImage() : Get depth image again after adding new object
 Get depth image of state (GetComposedDepthImage)
 Do ICP adjustment of newly added object if its occluded
 
-**GetLazyCost:** Every object has fixed set of depth images generated. These are cached. when that object is added, cached image is used. If occlusion is there, the image is adjusted to remove occluded points. ICP is done only in case of occlusion. The image corresponding to new object pixels is used for cost computation
+**GetLazyCost:** Every object has fixed set of depth images generated (these are generated for all objects when number of objects in scene is 0 by calling GetCost which stores them in a cache). These are cached. when that object is added, cached image is used. If occlusion is there, the image is adjusted to remove occluded points. ICP is done only in case of occlusion. The image corresponding to new object pixels is used for cost computation
 
 **GetDepthImage() : ** Get depth image after ICP adjustment
 Knn - observed point cloud
