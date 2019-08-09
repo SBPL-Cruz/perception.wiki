@@ -11,7 +11,8 @@ For YCB objects, object axis seems to be at the object center, as a result, need
 
 **LoadObjFiles()** -> Reads model files as polygon meshes, object details are stored in objectmodel class, preprocessmodel function is applied from object_model.cpp when object model object is created
 SetObservation() -> Set observed point cloud details
-GetLazySuccs :
+
+**GetLazySuccs :** When successor is added, cost is computed lazily instead of full cost of state after adding successor
 
 **GetSuccs ():** First and last level states will always be expanded. Once all costs are obtained for all states, print and visualize point clouds is done in this function
 
