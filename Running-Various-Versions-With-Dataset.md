@@ -11,6 +11,7 @@ roman_devel
  * use_lazy should be true for multiple objects and faster runtimes
  * use_downsampling should be true for faster runtimes
 3. Check that pr2_* yaml files are being used in tools/fat_dataset/perch.py
+4. Check that kUseColorCost, kUseHistogramLazy are false in search_env.cpp
 
 ## Running RGBD
 
