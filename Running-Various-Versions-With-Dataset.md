@@ -7,7 +7,10 @@ roman_devel
 
 ## Running Depth Only
 1. Check height and width of render camera used in utils/utils.h
-2. Check params in config/pr2_planner_config.yaml. use_lazy should be true for multiple objects and faster runtimes
+2. Check params in config/pr2_planner_config.yaml and config/pr2_env_config.yaml : 
+ * use_lazy should be true for multiple objects and faster runtimes
+ * use_downsampling should be true for faster runtimes
+3. Check that pr2_* yaml files are being used in tools/fat_dataset/perch.py
 
 ## Running RGBD
 
