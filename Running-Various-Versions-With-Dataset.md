@@ -3,7 +3,7 @@ roman_devel
 
 ## Dataset Preparation
 1. Generate Dataset and ground truth from NDDS
-2. Use convert script to convert to COCO dataset format
+2. Use convert script to convert to COCO dataset format. This will produce a .json file with images and corresponding ground truth information
 
 ## Running Depth Only
 1. Check height and width of render camera used in utils/utils.h
