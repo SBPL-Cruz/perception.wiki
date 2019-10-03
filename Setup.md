@@ -69,7 +69,7 @@ conda activate perch
  pip install defusedxml
  pip install plyfile
  pip install sklearn
- ``
+ ```
 
 Tweaking Params
 ------------
