@@ -33,4 +33,5 @@ roman_devel
 5. Check that kUseColorCost, kUseHistogramLazy are false in search_env.cpp
 6. Inflation epsilon for RGBD has to be high (around 5)
 
-## Running on Robot/Bagfile
+## Common
+1. Once PERCH has been configured correctly, use the tools/fat_tools/fat_pose_image.py to run PERCH on the dataset
