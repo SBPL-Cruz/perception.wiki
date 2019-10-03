@@ -27,6 +27,7 @@ conda activate perch
  pip install defusedxml
  pip install plyfile
  pip install sklearn
+ pip install empy
  ```
 3. Create a catkin_ws and clone the following (clone realsense package to work with real camera) into the src folder:
 ```
