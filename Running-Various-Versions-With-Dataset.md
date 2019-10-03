@@ -1,11 +1,52 @@
 ## Branch
 roman_devel
 
-## Dataset Preparation
+## A. Dataset Preparation
 1. Generate Dataset and ground truth from NDDS
 2. Use convert script to convert to COCO dataset format. This will produce a .json file with images and corresponding ground truth information
 
-## PERCH Configuration
+## B. Setup
+------------
+1. Create a python 3 virtual environment :
+```
+conda create --name perch
+conda activate perch
+```
+2. Install dependencies in requirements file
+ ```
+ pip install pycocotools
+ pip install pillow
+ pip install scikit-image
+ pip install git+git://github.com/waspinator/coco.git@2.1.0
+ pip install git+git://github.com/waspinator/pycococreator.git@0.2.0
+ pip install dipy
+ pip install glumpy
+ conda install pyopengl
+ pip install scikit-build
+ pip install rospkg
+ pip install python-pcl
+ pip install defusedxml
+ pip install plyfile
+ pip install sklearn
+ ```
+3. Create a catkin_ws and clone the following (clone realsense package to work with real camera) into the src folder:
+```
+https://github.com/SBPL-Cruz/improved-mha-planner -b renamed
+https://github.com/SBPL-Cruz/sbpl_utils.git -b renamed
+https://github.com/IntelRealSense/realsense-ros
+https://github.com/SBPL-Cruz/ros-keyboard
+```
+4. Clone ```roman_devel``` branch of this repo in the src folder of your catkin_ws:
+```
+git clone https://github.com/SBPL-Cruz/perception -b roman_devel
+```
+5. Install Open CV 2.4 if not already installed. You can follow steps on the <a href="https://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html">Open CV website</a>
+6. Install gsl, vtk library etc.:
+```
+sudo apt-get install libgsl-dev libvtk6-dev libglew-dev libsdl2-dev
+```
+
+## C. PERCH Configuration
 ### Running Depth Only
 1. Check height and width of render camera used in utils/utils.h
 2. Check params in config/pr2_planner_config.yaml and config/pr2_env_config.yaml : 
@@ -34,5 +75,8 @@ roman_devel
 5. Check that kUseColorCost, kUseHistogramLazy are false in search_env.cpp
 6. Inflation epsilon for RGBD has to be high (around 5)
 
-## Running the Script
+## D. Running the Script
 1. Once PERCH has been configured correctly, use the tools/fat_tools/fat_pose_image.py to run PERCH on the dataset
+2. Copy run_sameshape() function and create one for your dataset
+3. Change the following paths in perch.py and fat_pose_image.py to reflect correct paths on your system : 
+     *
