@@ -45,6 +45,7 @@ git clone https://github.com/SBPL-Cruz/perception -b roman_devel
 ```
 sudo apt-get install libgsl-dev libvtk6-dev libglew-dev libsdl2-dev
 ```
+7. Create a workspace with Python 3 compatible versions of some ROS packages by following steps here - https://github.com/SBPL-Cruz/ros_python3_ws
 
 ## C. PERCH Configuration
 ### Running Depth Only
