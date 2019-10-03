@@ -6,7 +6,6 @@ roman_devel
 2. Use convert script to convert to COCO dataset format. This will produce a .json file with images and corresponding ground truth information
 
 ## B. Setup
-------------
 1. Create a python 3 virtual environment :
 ```
 conda create --name perch
