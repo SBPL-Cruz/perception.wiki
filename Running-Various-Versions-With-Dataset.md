@@ -12,9 +12,24 @@ roman_devel
  * use_downsampling should be true for faster runtimes
 3. Check that pr2_* yaml files are being used in tools/fat_dataset/perch.py
 4. Check that kUseColorCost, kUseHistogramLazy are false in search_env.cpp
+5. Inflation epsilon for depth only can be low (around 3-4) also
 
 ## Running RGBD
+1. Check height and width of render camera used in utils/utils.h
+2. Check params in config/pr2_planner_config.yaml and config/pr2_env_config.yaml : 
+ * use_lazy should be true for multiple objects and faster runtimes
+ * use_downsampling should be true for faster runtimes
+3. Check that pr2_* yaml files are being used in tools/fat_dataset/perch.py
+4. Check that kUseColorCost is true in search_env.cpp
+5. Inflation epsilon for RGBD has to be high (around 10)
 
 ## Running 6D
+1. Check height and width of render camera used in utils/utils.h
+2. Check params in config/pr3_planner_config.yaml and config/pr3_env_config.yaml : 
+ * use_lazy should be true for multiple objects and faster runtimes
+ * use_downsampling should be true for faster runtimes
+3. Check that pr3_* yaml files are being used in tools/fat_dataset/perch.py
+4. Check that kUseColorCost, kUseHistogramLazy are false in search_env.cpp
+5. Inflation epsilon for RGBD has to be high (around 5-10)
 
 ## Running on Robot/Bagfile
