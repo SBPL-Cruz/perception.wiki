@@ -45,32 +45,6 @@ roslaunch object_recognition_node roman_object_recognition_robot.launch urdf:=fa
 
 ![Image of Yaktocat](images/rviz_output.png)
 
-Setup for Running with CocoStyle Dataset
-------------
-Running with Python :
-1. Create a python 3 virtual environment :
-```
-conda create --name perch
-conda activate perch
-```
-2. Install dependencies in requirements file
- ```
- pip install pycocotools
- pip install pillow
- pip install scikit-image
- pip install git+git://github.com/waspinator/coco.git@2.1.0
- pip install git+git://github.com/waspinator/pycococreator.git@0.2.0
- pip install dipy
- pip install glumpy
- conda install pyopengl
- pip install scikit-build
- pip install rospkg
- pip install python-pcl
- pip install defusedxml
- pip install plyfile
- pip install sklearn
- ```
-
 Tweaking Params
 ------------
 1. Tweek table_height such that no points of the table or floor are visible in /perch/input_point_cloud
