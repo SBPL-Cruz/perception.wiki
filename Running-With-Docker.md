@@ -42,8 +42,8 @@ catkin build sbpl_perception
   ```
 docker run --runtime nvidia \
            -it --net=host \
-            -v /maskrcnn-benchmark/ycb_trained_models:/data/models \
-            -v /Datasets/YCB_Video_Dataset/:/data/YCB_Video_Dataset \
-            -v /perch_outputs/:/data/perch_output \
-            -v /python_outputs/:/data/model_outputs perch:latest 
+            -v {local path to directory containing trained model}:/data/models \
+            -v {local path to directory containing YCB_Video_Dataset}:/data/YCB_Video_Dataset \
+            -v {local path to directory for storing perch output}:/data/perch_output \
+            -v {local path to directory for storing model output}:/data/model_outputs perch:latest 
   ```
