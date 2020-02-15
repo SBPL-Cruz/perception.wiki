@@ -11,5 +11,10 @@
   ```
  * Run it using this command : 
   ```
-docker run --runtime nvidia -it --net=host -v /maskrcnn-benchmark/ycb_trained_models:/data/models -v /Datasets/YCB_Video_Dataset/:/data/YCB_Video_Dataset -v  /media/aditya/A69AFABA9AFA85D9/Cruzr/code/DOPE/catkin_ws/src/perception/docker/perch_outputs/:/data/perch_output -v /media/aditya/A69AFABA9AFA85D9/Cruzr/code/DOPE/catkin_ws/src/perception/docker/python_outputs/:/data/model_outputs  perch:latest 
+docker run --runtime nvidia \
+           -it --net=host \
+            -v /maskrcnn-benchmark/ycb_trained_models:/data/models \
+            -v /Datasets/YCB_Video_Dataset/:/data/YCB_Video_Dataset \
+            -v /perch_outputs/:/data/perch_output \
+            -v /python_outputs/:/data/model_outputs perch:latest 
   ```
