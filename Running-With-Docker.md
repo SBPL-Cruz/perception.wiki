@@ -24,6 +24,11 @@ docker run --runtime nvidia \
             -v /python_outputs/:/data/model_outputs \
             -v /perception:/ros_python3_ws/src/perception perch_debug:latest 
 ```
+* Build the workspace : 
+```
+source /opt/ros/kinetic/setup.bash
+catkin build sbpl_perception
+```
 3. For using the release version : 
  * Pull the latest image 
   ```
