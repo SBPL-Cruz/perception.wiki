@@ -9,7 +9,11 @@ docker build -t perch .
 
 1. Install docker with nvidia access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) depending on your Docker version.
 
-2. If you are editing the code: 
+2. If you are editing the code, use the *debug* version of docker image: 
+ * Pull the latest image 
+  ```
+  docker pull docker://thecatalyst/perch_debug
+  ```
 * Clone this repo which contains the code locally : 
   ```
   git clone https://github.com/SBPL-Cruz
@@ -29,10 +33,10 @@ docker run --runtime nvidia \
 source /opt/ros/kinetic/setup.bash
 catkin build sbpl_perception
 ```
-3. For using the release version : 
+3. For using the *release* version : 
  * Pull the latest image 
   ```
-  docker pull docker://thecatalyst/perch_debug
+  docker pull docker://thecatalyst/perch
   ```
  * Run it using this command : 
   ```
