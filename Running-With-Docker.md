@@ -32,6 +32,7 @@ catkin build sbpl_perception
 3. For using the release version : 
  * Pull the latest image 
   ```
+  docker pull docker://thecatalyst/perch_debug
   ```
  * Run it using this command : 
   ```
