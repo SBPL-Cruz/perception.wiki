@@ -38,7 +38,7 @@ catkin build sbpl_perception
   ```
   docker pull docker://thecatalyst/perch
   ```
- * Run it using this command : 
+ * Run it using this command (please note that the correct directories for dataset, models and storing outputs need to be mounted as below using the ```--v``` option): 
   ```
 docker run --runtime nvidia \
            -it --net=host \
