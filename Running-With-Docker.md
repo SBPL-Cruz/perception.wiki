@@ -14,20 +14,20 @@ docker build -t perch .
   ```
   docker pull docker://thecatalyst/perch_debug
   ```
-* Clone this repo which contains the code locally : 
+ * Clone this repo which contains the code locally : 
   ```
   git clone https://github.com/SBPL-Cruz
   ```
-* Run docker by mounting the code to ws : 
-```
-docker run --runtime nvidia \
+ * Run docker by mounting the code to ws : 
+ ```
+ docker run --runtime nvidia \
            -it --net=host \
             -v /maskrcnn-benchmark/ycb_trained_models:/data/models \
             -v /Datasets/YCB_Video_Dataset/:/data/YCB_Video_Dataset \
             -v /perch_outputs/:/data/perch_output \
             -v /python_outputs/:/data/model_outputs \
             -v /perception:/ros_python3_ws/src/perception perch_debug:latest 
-```
+ ```
 * Build the workspace : 
 ```
 source /opt/ros/kinetic/setup.bash
