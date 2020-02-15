@@ -1,3 +1,12 @@
+## Building Image
+```
+https://github.com/SBPL-Cruz/perception
+cd docker
+docker build -t perch . 
+```
+
+## Using Image
+
 1. Install docker with nvidia access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) depending on your Docker version.
 
 2. If you are editing the code: 
