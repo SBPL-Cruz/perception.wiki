@@ -6,17 +6,17 @@ docker build -t perch .
 ```
 
 ## Using Image
-
-1. Install docker with nvidia access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) (for Docker version > 19) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) (for Docker version < 19) depending on your Docker version.
+1. Install Docker using the steps [here](https://github.com/fmidev/smartmet-server/wiki/Setting-up-Docker-and-Docker-Compose-(Ubuntu-16.04-and-18.04.1)) for Ubuntu 16.04
+1. Install Nvidia-Docker toolkit for GPU access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) (for Docker version > 19) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) (for Docker version < 19) depending on your Docker version.
 
 2. If you are editing the code, use the **debug** version of docker image: 
  * Pull the latest image 
   ```
   docker pull thecatalyst25/perch_debug
   ```
- * Clone this repo which contains the code locally : 
+ * Clone this repo which contains the code locally (skip this step if you already have it cloned) : 
   ```
-  git clone https://github.com/SBPL-Cruz
+  git clone https://github.com/SBPL-Cruz/perception
   ```
  * Run docker by mounting the code to ws : 
  ```
