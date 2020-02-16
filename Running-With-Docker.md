@@ -31,6 +31,7 @@ docker build -t perch .
 * Build the workspace : 
 ```
 source /opt/ros/kinetic/setup.bash
+cd ros_python3_ws/
 catkin build sbpl_perception
 ```
 3. For using the **release** version : 
