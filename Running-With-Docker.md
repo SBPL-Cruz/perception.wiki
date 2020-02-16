@@ -7,7 +7,7 @@ docker build -t perch .
 
 ## Using Image
 
-1. Install docker with nvidia access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) depending on your Docker version.
+1. Install docker with nvidia access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) (for Docker version > 19) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) (for Docker version < 19) depending on your Docker version.
 
 2. If you are editing the code, use the **debug** version of docker image: 
  * Pull the latest image 
@@ -28,11 +28,19 @@ docker build -t perch .
             -v /python_outputs/:/data/model_outputs \
             -v /perception:/ros_python3_ws/src/perception perch_debug:latest 
  ```
-* Build the workspace : 
+* Build the workspace (from inside the Docker shell) : 
 ```
 source /opt/ros/kinetic/setup.bash
 cd ros_python3_ws/
 catkin build sbpl_perception
+```
+* Run the code : 
+```
+roscore&
+source /ros_python3_ws/devel/setup.bash 
+Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5;
+cd /ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
+python fat_pose_image.py --config config_docker.yaml
 ```
 3. For using the **release** version : 
  * Pull the latest image 
