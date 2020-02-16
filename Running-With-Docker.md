@@ -12,7 +12,7 @@ docker build -t perch .
 2. If you are editing the code, use the **debug** version of docker image: 
  * Pull the latest image 
   ```
-  docker pull docker://thecatalyst/perch_debug
+  docker pull thecatalyst25/perch_debug
   ```
  * Clone this repo which contains the code locally : 
   ```
@@ -36,7 +36,7 @@ catkin build sbpl_perception
 3. For using the **release** version : 
  * Pull the latest image 
   ```
-  docker pull docker://thecatalyst/perch
+  docker pull thecatalyst25/perch
   ```
  * Run it using this command (please note that the correct directories for dataset, models and storing outputs need to be mounted as below using the ```--v``` option): 
   ```
