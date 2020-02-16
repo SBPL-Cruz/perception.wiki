@@ -22,11 +22,11 @@ docker build -t perch .
  ```
  docker run --runtime nvidia \
            -it --net=host \
-            -v /maskrcnn-benchmark/ycb_trained_models:/data/models \
-            -v /Datasets/YCB_Video_Dataset/:/data/YCB_Video_Dataset \
-            -v /perch_outputs/:/data/perch_output \
-            -v /python_outputs/:/data/model_outputs \
-            -v /perception:/ros_python3_ws/src/perception perch_debug:latest 
+            -v {local path to directory containing trained model}:/data/models \
+            -v {local path to directory containing YCB_Video_Dataset}:/data/YCB_Video_Dataset \
+            -v {local path to directory for storing perch output}:/data/perch_output \
+            -v {local path to directory for storing model output}:/data/model_outputs
+            -v {local path to cloned "perception" repo}:/ros_python3_ws/src/perception perch_debug:latest 
  ```
 **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
 * Build the workspace (from inside the Docker shell) : 
