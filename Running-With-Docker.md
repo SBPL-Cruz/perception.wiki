@@ -28,6 +28,7 @@ docker build -t perch .
             -v /python_outputs/:/data/model_outputs \
             -v /perception:/ros_python3_ws/src/perception perch_debug:latest 
  ```
+**Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
 * Build the workspace (from inside the Docker shell) : 
 ```
 source /opt/ros/kinetic/setup.bash
@@ -47,7 +48,7 @@ python fat_pose_image.py --config config_docker.yaml
   ```
   docker pull thecatalyst25/perch
   ```
- * Run it using this command (please note that the correct directories for dataset, models and storing outputs need to be mounted as below using the ```--v``` option): 
+ * Run it using this command (please note that the correct directories for dataset, models and storing outputs need to be mounted as below using the ```--v``` option). Please node that you need to have roscore running on your machine for this to work : 
   ```
 docker run --runtime nvidia \
            -it --net=host \
@@ -56,3 +57,4 @@ docker run --runtime nvidia \
             -v {local path to directory for storing perch output}:/data/perch_output \
             -v {local path to directory for storing model output}:/data/model_outputs perch:latest 
   ```
+**Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
