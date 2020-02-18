@@ -58,3 +58,34 @@ docker run --runtime nvidia \
             -v {local path to directory for storing model output}:/data/model_outputs perch:latest 
   ```
 **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
+
+## Using debug image with workspace outside
+This is useful for singularity since no write permissions inside the image :
+
+1. Clone packages into workspace outside : 
+```
+git clone https://github.com/SBPL-Cruz/ros_python3_ws
+cd ros_python3_ws/src
+git clone https://github.com/SBPL-Cruz/improved-mha-planner -b renamed
+git clone https://github.com/SBPL-Cruz/sbpl_utils.git -b renamed
+git clone https://github.com/SBPL-Cruz/perception -b gpu_icp_ycb
+```
+2. Enter debug image shell after mounting above dir and go the folder. 
+```
+singularity shell -B /pylon5/ir5fq3p/likhache/aditya/datasets/YCB_Video_Dataset:/data/YCB_Video_Dataset -B /pylon5/ir5fq3p/likhache/aditya/fb_mask_rcnn/maskrcnn-benchmark/trained_models:/data/models -B /pylon5/ir5fq3p/likhache/aditya/perch/perch_output:/data/perch_output -B /pylon5/ir5fq3p/likhache/aditya/perch/model_output:/data/model_outputs -B /pylon5/ir5fq3p/likhache/aditya/perch/ros_python3_ws:/data/ros_ws $SCRATCH/perch.simg
+cd /data/ros_ws/
+```
+3. Run : 
+```
+export CPLUS_INCLUDE_PATH=/usr/include/python3.6m/:$CPLUS_INCLUDE_PATH
+source /opt/ros/kinetic/setup.bash
+catkin build sbpl_perception
+```
+4. Run code : 
+```
+source /opt/ros/kinetic/setup.bash
+roscore&
+source /data/ros_ws/devel/setup.bash 
+cd /data/ros_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
+python fat_pose_image.py --config config_docker.yaml
+```
