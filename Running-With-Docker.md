@@ -75,7 +75,7 @@ git clone https://github.com/SBPL-Cruz/perception -b gpu_icp_ycb
 singularity shell --nv -B /pylon5/ir5fq3p/likhache/aditya/datasets/YCB_Video_Dataset:/data/YCB_Video_Dataset -B /pylon5/ir5fq3p/likhache/aditya/fb_mask_rcnn/maskrcnn-benchmark/trained_models:/data/models -B /pylon5/ir5fq3p/likhache/aditya/perch/perch_output:/data/perch_output -B /pylon5/ir5fq3p/likhache/aditya/perch/model_output:/data/model_outputs -B /pylon5/ir5fq3p/likhache/aditya/perch/ros_python3_ws:/data/ros_ws -B /pylon5/ir5fq3p/likhache/aditya/perch/ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset/temp:/local $SCRATCH/perch.simg
 cd /data/ros_ws/
 ```
-3. Run : 
+3. Run (to build workspace, since workspace is outside it doesn't need to rebuilt everytime container is started) : 
 ```
 export CPLUS_INCLUDE_PATH=/usr/include/python3.6m/:$CPLUS_INCLUDE_PATH
 source /opt/ros/kinetic/setup.bash
