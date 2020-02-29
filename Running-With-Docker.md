@@ -62,7 +62,11 @@ docker run --runtime nvidia \
 ## Using debug image with workspace outside
 This is useful for singularity since no write permissions inside the image :
 
-1. Clone packages into workspace outside : 
+1. Build singularity image from the docker image : 
+```
+singularity build  --fix-perms $SCRATCH/perch_debug.simg docker://thecatalyst25/perch_debug
+```
+2. Clone packages into workspace outside : 
 ```
 git clone https://github.com/SBPL-Cruz/ros_python3_ws
 cd ros_python3_ws/src
@@ -72,7 +76,7 @@ git clone https://github.com/SBPL-Cruz/perception -b gpu_icp_ycb
 ```
 2. Enter debug image shell after mounting above dir and go the folder. 
 ```
-singularity shell --nv -B /pylon5/ir5fq3p/likhache/aditya/datasets/YCB_Video_Dataset:/data/YCB_Video_Dataset -B /pylon5/ir5fq3p/likhache/aditya/fb_mask_rcnn/maskrcnn-benchmark/trained_models:/data/models -B /pylon5/ir5fq3p/likhache/aditya/perch/perch_output:/data/perch_output -B /pylon5/ir5fq3p/likhache/aditya/perch/model_output:/data/model_outputs -B /pylon5/ir5fq3p/likhache/aditya/perch/ros_python3_ws:/data/ros_ws -B /pylon5/ir5fq3p/likhache/aditya/perch/ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset/temp:/local $SCRATCH/perch.simg
+singularity shell --nv -B /pylon5/ir5fq3p/likhache/aditya/datasets/YCB_Video_Dataset:/data/YCB_Video_Dataset -B /pylon5/ir5fq3p/likhache/aditya/fb_mask_rcnn/maskrcnn-benchmark/trained_models:/data/models -B /pylon5/ir5fq3p/likhache/aditya/perch/perch_output:/data/perch_output -B /pylon5/ir5fq3p/likhache/aditya/perch/model_output:/data/model_outputs -B /pylon5/ir5fq3p/likhache/aditya/perch/ros_python3_ws:/data/ros_ws -B /pylon5/ir5fq3p/likhache/aditya/perch/ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset/temp:/local $SCRATCH/perch_debug.simg
 cd /data/ros_ws/
 ```
 3. Run (to build workspace, since workspace is outside it doesn't need to rebuilt everytime container is started) : 
