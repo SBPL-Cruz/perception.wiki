@@ -92,6 +92,7 @@ cd /data/ros_ws/
 ```
 export CPLUS_INCLUDE_PATH=/usr/include/python3.6m/:$CPLUS_INCLUDE_PATH
 source /opt/ros/kinetic/setup.bash
+catkin init
 catkin build sbpl_perception
 ```
 4. Run code : 
