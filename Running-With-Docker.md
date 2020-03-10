@@ -43,6 +43,15 @@ Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5;
 cd /ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 python fat_pose_image.py --config config_docker.yaml
 ```
+* For running on robot : 
+```
+export ROS_MASTER_URI=http://192.168.11.123:11311
+export ROS_IP='192.168.11.23'
+source /ros_python3_ws/devel/setup.bash 
+Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5;
+roslaunch object_recognition_node walker_object_recognition_robot.launch 
+
+```
 3. For using the **release** version : 
  * Pull the latest image 
   ```
