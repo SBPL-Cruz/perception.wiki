@@ -140,10 +140,12 @@ singularity shell -B /pylon5/ir5fq3p/likhache/aditya:/data/aditya --nv  $SCRATCH
 3. Run the code : 
 ```
 cd /data/aditya/fb_mask_rcnn/maskrcnn-benchmark
+export PYTHONPATH=$PYTHONPATH:/data/aditya/fb_mask_rcnn/maskrcnn-benchmark/maskrcnn_benchmark
 source runme_ycb_mask_train
 ```
 or
 ```
 cd /data/aditya/fb_mask_rcnn/maskrcnn-benchmark
+export PYTHONPATH=$PYTHONPATH:/data/aditya/fb_mask_rcnn/maskrcnn-benchmark/maskrcnn_benchmark
 source runme_ycb_mask_multigpu_train
 ```
