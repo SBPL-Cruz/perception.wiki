@@ -134,7 +134,10 @@ or
 ```
 interact -p GPU-AI --gres=gpu:volta16:4 -t 8:00:00  --ntasks-per-node=4
 ```
-
+or 
+```
+interact -p GPU --gres=gpu:p100:2 -t 8:00:00  --ntasks-per-node=2
+```
 3. Load singularity image
 ```
 source /etc/profile.d/modules.sh
@@ -150,8 +153,9 @@ source runme_ycb_mask_train
 or
 ```
 cd /data/aditya/fb_mask_rcnn/maskrcnn-benchmark
-source runme_ycb_mask_multigpu_train
+source runme_ycb_mask_multigpu_train 2
 ```
+
 5. Start tensorboard (```ssh -L localhost:6006:localhost:6006 username@host``` in another terminal) : 
 ```
 singularity shell -B /pylon5/ir5fq3p/likhache/aditya:/data/aditya --nv  $SCRATCH/maskrcnn_benchmark_2.simg
