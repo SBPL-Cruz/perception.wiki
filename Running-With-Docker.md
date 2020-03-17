@@ -121,31 +121,40 @@ rosbag play 3dof_1_2020-03-04-14-17-00.bag
 ```
 
 ## Running Mask-RCNN
-1. Start a job
+1. Build Docker image:
 ```
-interact -p GPU-small --gpu -t 8:00:00 --ntasks-per-node=32
+docker build -t maskrcnn_benchmark .
+singularity build $SCRATCH/maskrcnn_benchmark.simg  docker://thecatalyst25/maskrcnn_benchmark
+```
+2. Start a job
+```
+interact -p GPU-small --gpu -t 8:00:00 --ntasks-per-node=1
 ```
 or 
 ```
-interact -p GPU-AI --gres=gpu:volta16:4 -t 8:00:00
+interact -p GPU-AI --gres=gpu:volta16:4 -t 8:00:00  --ntasks-per-node=4
 ```
 
-2. Load singularity image
+3. Load singularity image
 ```
 source /etc/profile.d/modules.sh
 module load singularity
 export SINGULARITY_CACHEDIR=$SCRATCH/.singularity
-singularity shell -B /pylon5/ir5fq3p/likhache/aditya:/data/aditya --nv  $SCRATCH/maskrcnn_benchmark.simg
+singularity shell -B /pylon5/ir5fq3p/likhache/aditya:/data/aditya --nv  $SCRATCH/maskrcnn_benchmark_2.simg
 ```
-3. Run the code : 
+4. Run the code : 
 ```
 cd /data/aditya/fb_mask_rcnn/maskrcnn-benchmark
-export PYTHONPATH=$PYTHONPATH:/data/aditya/fb_mask_rcnn/maskrcnn-benchmark/maskrcnn_benchmark
 source runme_ycb_mask_train
 ```
 or
 ```
 cd /data/aditya/fb_mask_rcnn/maskrcnn-benchmark
-export PYTHONPATH=$PYTHONPATH:/data/aditya/fb_mask_rcnn/maskrcnn-benchmark/maskrcnn_benchmark
 source runme_ycb_mask_multigpu_train
+```
+5. Start tensorboard (```ssh -L localhost:6006:localhost:6006 username@host``` in another terminal) : 
+```
+singularity shell -B /pylon5/ir5fq3p/likhache/aditya:/data/aditya --nv  $SCRATCH/maskrcnn_benchmark_2.simg
+cd /pylon5/ir5fq3p/likhache/aditya/fb_mask_rcnn/maskrcnn-benchmark
+python -m tensorboard.main --logdir ./logs
 ```
