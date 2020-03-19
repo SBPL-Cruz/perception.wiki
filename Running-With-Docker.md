@@ -104,7 +104,7 @@ cd /data/ros_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 python fat_pose_image.py --config config_docker.yaml
 ```
 
-# Testing
+# Robot Testing
 1. Running 6-Dof : 
 ```
 python fat_pose_image.py --config config.yaml
@@ -113,11 +113,19 @@ python fat_pose_image.py --config config.yaml
 ```
 python fat_pose_image.py --config config_can_dataset.yaml 
 ```
-3. Running with bag file - 
+3. Running with bag file (3dof) - 
 ```
 roslaunch object_recognition_node pr2_conveyor_object_recognition.launch
 rostopic pub /requested_object std_msgs/String "data: '004_sugar_box 005_tomato_soup_can 002_master_chef_can 006_mustard_bottle 010_potted_meat_can'"
-rosbag play 3dof_1_2020-03-04-14-17-00.bag
+cd /media/aditya/A69AFABA9AFA85D9/Cruzr/bagfiles/3dof_ycb
+rosbag play 3dof_1_2020-03-04-14-17-00.bag  # Loads the model and other static stuf
+```
+4. Running with bag file (3dof conveyor tracking) -
+```
+rostopic pub /requested_object std_msgs/String "data: '035_power_drill'" # Loads the model and other static stuff
+roslaunch object_recognition_node pr2_conveyor_moving_object_recognition.launch
+cd /media/aditya/A69AFABA9AFA85D9/Cruzr/bagfiles/conveyor/multi_object/drill
+rosbag play drill_1_2020-01-20-13-49-23.bag --clock
 ```
 
 ## Running Mask-RCNN
