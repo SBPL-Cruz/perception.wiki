@@ -107,11 +107,11 @@ python fat_pose_image.py --config config_docker.yaml
 # Robot Testing
 1. Running 6-Dof : 
 ```
-python fat_pose_image.py --config config.yaml
+python fat_pose_image.py --config config_dcker.yaml
 ```
 2. Running 3-Dof:
 ```
-python fat_pose_image.py --config config_can_dataset.yaml 
+python fat_pose_image.py --config config_can_dataset_docker.yaml 
 ```
 3. Running with bag file (3dof) - 
 ```
@@ -120,6 +120,7 @@ rostopic pub /requested_object std_msgs/String "data: '004_sugar_box 005_tomato_
 cd /media/aditya/A69AFABA9AFA85D9/Cruzr/bagfiles/3dof_ycb
 rosbag play 3dof_1_2020-03-04-14-17-00.bag  # Loads the model and other static stuf
 ```
+* Time ~ 4s
 4. Running with bag file (3dof conveyor tracking) -
 ```
 rostopic pub /requested_object std_msgs/String "data: '035_power_drill'" # Loads the model and other static stuff
@@ -127,6 +128,15 @@ roslaunch object_recognition_node pr2_conveyor_moving_object_recognition.launch
 cd /media/aditya/A69AFABA9AFA85D9/Cruzr/bagfiles/conveyor/multi_object/drill
 rosbag play drill_1_2020-01-20-13-49-23.bag --clock
 ```
+* Time < 1s
+5. Running with bag file (3dof, CPU/OpenMPI) - 
+```
+roslaunch object_recognition_node pr2_conveyor_object_recognition_cpu.launch
+rostopic pub /requested_object std_msgs/String "data: '004_sugar_box'"
+cd /media/aditya/A69AFABA9AFA85D9/Cruzr/bagfiles/3dof_ycb
+rosbag play 3dof_1_2020-03-04-14-17-00.bag  # Loads the model and other static stuf
+```
+* Time ~ 130s
 
 ## Running Mask-RCNN
 1. Build Docker image:
