@@ -131,6 +131,7 @@ rosbag play drill_1_2020-01-20-13-49-23.bag --clock
 * Time < 1s
 5. Running with bag file (3dof, CPU/OpenMPI) - 
 ```
+Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5;
 roslaunch object_recognition_node pr2_conveyor_object_recognition_cpu.launch
 rostopic pub /requested_object std_msgs/String "data: '004_sugar_box'"
 cd /media/aditya/A69AFABA9AFA85D9/Cruzr/bagfiles/3dof_ycb
