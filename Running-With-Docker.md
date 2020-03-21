@@ -12,7 +12,7 @@ docker build -t perch .
 2. If you are editing the code, use the **debug** version of docker image: 
  * Pull the latest image 
   ```
-  docker pull thecatalyst25/perch_debug
+  docker pull thecatalyst25/perch_debug:3.0
   ```
  * Clone this repo which contains the code locally (skip this step if you already have it cloned) : 
   ```
@@ -73,7 +73,7 @@ This is useful for singularity since no write permissions inside the image :
 
 1. Build singularity image from the docker image : 
 ```
-singularity build  --fix-perms $SCRATCH/perch_debug.simg docker://thecatalyst25/perch_debug
+singularity build  --fix-perms $SCRATCH/perch_debug.simg docker://thecatalyst25/perch_debug:3.0
 ```
 2. Clone packages into workspace outside : 
 ```
