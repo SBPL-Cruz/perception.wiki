@@ -33,6 +33,7 @@ docker build -t perch .
 ```
 source /opt/ros/kinetic/setup.bash
 cd ros_python3_ws/
+catkin init
 catkin build sbpl_perception
 ```
 * Run the code : 
