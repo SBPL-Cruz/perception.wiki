@@ -196,7 +196,7 @@ python image_node.py
 3. Generate labels. The rotation estimate for the first frame is provided by user and translation is computed from the mean of filtered point cloud containing only points belonging to the object on the conveyor. Change the model path and output path and initial rotation as required. Also check in RVIZ if filtered point cloud and point cloud corresponding to the output pose are correct:
 ```
 python image_node.py --label_images
-``
+```
 3. Do this for all bag files and generate the folder with all required GT info in the following structure :
 ```
 conveyor_dataset/
