@@ -193,7 +193,7 @@ rosbag record /camera/depth/camera_info /camera/depth/image /camera/depth/points
 rosbag play sugar_1_2020-01-20-13-37-47.bag
 python image_node.py 
 ```
-3. Generate labels. The rotation estimate for the first frame is provided by user and translation is computed from the mean of filtered point cloud containing only points belonging to the object on the conveyor. Change the model path and output path and initial rotation as required. Also check in RVIZ if filtered point cloud and point cloud corresponding to the output pose are correct. Note that the final pose annotation is in the ```/base_footprint``` frame of the robot:
+3. Generate labels. The rotation estimate for the first frame is provided by user and translation is computed from the mean of filtered point cloud containing only points belonging to the object on the conveyor. Change the model path and output path and initial rotation as required. Also check in RVIZ if filtered point cloud and point cloud corresponding to the output pose are correct. Also labels may not be generated for all images that are collected, a start index and filter according to number of points in the point cloud is set. Note that the final pose annotation is in the ```/base_footprint``` frame of the robot:
 ```
 python image_node.py --label_images
 ```
