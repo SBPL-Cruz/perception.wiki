@@ -34,6 +34,7 @@ docker build -t perch .
 source /opt/ros/kinetic/setup.bash
 cd ros_python3_ws/
 catkin init
+catkin config -DPYTHON_EXECUTABLE=/miniconda/envs/py36/bin/python -DPYTHON_INCLUDE_DIR=/miniconda/envs/py36/include  -DPYTHON_LIBRARY=/miniconda/envs/py36/lib/libpython3.6m.so
 catkin build sbpl_perception
 ```
 * Run the code : 
