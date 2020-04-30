@@ -70,6 +70,10 @@ docker run --runtime nvidia \
   ```
 **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
 
+4. To visualize the poses in RVIZ, make sure ```roscore``` is running outside the docker and ```rviz``` is launched with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
+```
+ln -s /media/aditya/A69AFABA9AFA85D9/Datasets/YCB_Video_Dataset /data
+```
 ## Using debug image with workspace outside
 This is useful for singularity since no write permissions inside the image :
 
