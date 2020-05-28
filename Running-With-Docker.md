@@ -5,47 +5,56 @@ cd docker
 docker build -t perch . 
 ```
 
-## Using Image
+## Using Docker Image
 1. Install Docker using the steps [here](https://github.com/fmidev/smartmet-server/wiki/Setting-up-Docker-and-Docker-Compose-(Ubuntu-16.04-and-18.04.1)) for Ubuntu 16.04
 1. Install Nvidia-Docker toolkit for GPU access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) (for Docker version > 19) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) (for Docker version < 19) depending on your Docker version.
 
-2. If you are editing the code, use the **debug** version of docker image: 
- * Pull the latest image 
+2. Pull the latest version of docker image: 
   ```
   docker pull thecatalyst25/perch_debug:3.0
   ```
- * Clone this repo which contains the code locally (skip this step if you already have it cloned) : 
+3. Clone this repo which contains the code locally (skip this step if you already have it cloned) : 
   ```
-  git clone https://github.com/SBPL-Cruz/perception
+  git clone https://github.com/SBPL-Cruz/perception -b gpu_crate_gicp_cuda 
   ```
- * Run docker by mounting the code to ws : 
+4. Clone the fast_gicp repo in the perception folder
+  ```
+  cd perception
+  git clone https://github.com/SBPL-Cruz/fast_gicp -b gicp_cuda
+  ```
+6. Make directories for storing CNN output and perch output :
+```
+mkdir perch_output
+mkdir model_output
+```
+
+7. Run docker by mounting the code to ws : 
  ```
  docker run --runtime nvidia \
            -it --net=host \
             -v {local path to directory containing trained model}:/data/models \
             -v {local path to directory containing YCB_Video_Dataset}:/data/YCB_Video_Dataset \
-            -v {local path to directory for storing perch output}:/data/perch_output \
-            -v {local path to directory for storing model output}:/data/model_outputs
+            -v {local path to directory perch_output}:/data/perch_output \
+            -v {local path to directory model_output}:/data/model_outputs \
             -v {local path to cloned "perception" repo}:/ros_python3_ws/src/perception perch_debug:latest 
  ```
 **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
-* Build the workspace (from inside the Docker shell) : 
+8. Build the workspace (from inside the Docker shell) : 
 ```
 source /opt/ros/kinetic/setup.bash
 cd ros_python3_ws/
 catkin init
-catkin config -DPYTHON_EXECUTABLE=/miniconda/envs/py36/bin/python -DPYTHON_INCLUDE_DIR=/miniconda/envs/py36/include  -DPYTHON_LIBRARY=/miniconda/envs/py36/lib/libpython3.6m.so
 catkin build sbpl_perception
 ```
-* Run the code : 
+9. Run the code : 
 ```
-roscore&
+roscore& #skip this if roscore is running outside
 source /ros_python3_ws/devel/setup.bash 
-Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5;
+Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5; #skip this if not using the CPU version
 cd /ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 python fat_pose_image.py --config config_docker.yaml
 ```
-* For running on robot : 
+10. For running on robot using launch file : 
 ```
 export ROS_MASTER_URI=http://192.168.11.123:11311
 export ROS_IP='192.168.11.23'
@@ -61,7 +70,7 @@ roslaunch object_recognition_node walker_object_recognition_robot.launch
 ln -s /media/aditya/A69AFABA9AFA85D9/Datasets/YCB_Video_Dataset /data
 ```
 
-## Using debug image with workspace outside
+## Using Singularity image with workspace outside
 This is useful for singularity since no write permissions inside the image :
 
 1. Build singularity image from the docker image : 
