@@ -8,7 +8,7 @@ Training a pose sampling network using the costs calculated by PERCH 2.0.
 git clone https://github.com/SBPL-Cruz/perch_pose_sampler
 ```
 3. Start the Docker image and mount the cloned folder to Docker at ```/pose_sampler```
-4. Run the following to make sure all Python modules are in the PYTHONPATH :
+4. After getting into the Docker shell, run the following to make sure all Python modules are in the ```PYTHONPATH``` :
 ```
 export PYTHONPATH=$PYTHONPATH:/pose_sampler/
 export PYTHONPATH=$PYTHONPATH:/ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
