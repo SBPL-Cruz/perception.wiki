@@ -15,11 +15,13 @@ export PYTHONPATH=$PYTHONPATH:/ros_python3_ws/src/perception/sbpl_perception/src
 ```
 5. Run the training code :
 ```
+# For visualizing poses during training : 
+Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5; #skip this if not using the CPU version 
 cd /pose_sampler/utils
 python train_classification.py \
   --dataset /data/YCB_Video_Dataset \
   --dataset_type ycb \
   --dataset_annotation /data/YCB_Video_Dataset/instances_train_bbox_pose_sampler.json \
   --test_dataset_annotation /data/YCB_Video_Dataset/instances_keyframe_bbox_pose_sampler.json \
-  --batchsize 40 --nepoch 50
+  --batchsize 40 --nepoch 50 --render_poses
 ```
