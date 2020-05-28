@@ -54,26 +54,13 @@ Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5;
 roslaunch object_recognition_node walker_object_recognition_robot.launch 
 
 ```
-3. For using the **release** version : 
- * Pull the latest image 
-  ```
-  docker pull thecatalyst25/perch
-  ```
- * Run it using this command (please note that the correct directories for dataset, models and storing outputs need to be mounted as below using the ```--v``` option). Please node that you need to have roscore running on your machine for this to work : 
-  ```
-docker run --runtime nvidia \
-           -it --net=host \
-            -v {local path to directory containing trained model}:/data/models \
-            -v {local path to directory containing YCB_Video_Dataset}:/data/YCB_Video_Dataset \
-            -v {local path to directory for storing perch output}:/data/perch_output \
-            -v {local path to directory for storing model output}:/data/model_outputs perch:latest 
-  ```
 **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
 
 4. To visualize the poses in RVIZ, make sure ```roscore``` is running outside the docker and ```rviz``` is launched with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
 ```
 ln -s /media/aditya/A69AFABA9AFA85D9/Datasets/YCB_Video_Dataset /data
 ```
+
 ## Using debug image with workspace outside
 This is useful for singularity since no write permissions inside the image :
 
