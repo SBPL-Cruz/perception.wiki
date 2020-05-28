@@ -39,6 +39,7 @@ mkdir model_output
             -v {local path to cloned "perception" repo}:/ros_python3_ws/src/perception perch_debug:latest 
  ```
 **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
+
 8. Build the workspace (from inside the Docker shell) : 
 ```
 source /opt/ros/kinetic/setup.bash
@@ -46,6 +47,7 @@ cd ros_python3_ws/
 catkin init
 catkin build sbpl_perception
 ```
+
 9. Run the code : 
 ```
 roscore& #skip this if roscore is running outside
@@ -54,7 +56,13 @@ Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5; #skip this if not using the CP
 cd /ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 python fat_pose_image.py --config config_docker.yaml
 ```
-10. For running on robot using launch file : 
+
+10. To visualize the poses in RVIZ, make sure ```roscore``` is running outside the docker and ```rviz``` is launched with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
+```
+ln -s /media/aditya/A69AFABA9AFA85D9/Datasets/YCB_Video_Dataset /data
+```
+
+11. For running on robot using launch file : 
 ```
 export ROS_MASTER_URI=http://192.168.11.123:11311
 export ROS_IP='192.168.11.23'
@@ -62,12 +70,6 @@ source /ros_python3_ws/devel/setup.bash
 Xvfb :5 -screen 0 800x600x24 & export DISPLAY=:5;
 roslaunch object_recognition_node walker_object_recognition_robot.launch 
 
-```
-**Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
-
-4. To visualize the poses in RVIZ, make sure ```roscore``` is running outside the docker and ```rviz``` is launched with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
-```
-ln -s /media/aditya/A69AFABA9AFA85D9/Datasets/YCB_Video_Dataset /data
 ```
 
 ## Using Singularity image with workspace outside
