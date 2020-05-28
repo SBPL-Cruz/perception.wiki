@@ -28,15 +28,15 @@ mkdir perch_output
 mkdir model_output
 ```
 
-7. Run docker by mounting the code to ws : 
+7. Run docker by mounting the required folders (replace stuff inside <> by absolute paths) : 
  ```
  docker run --runtime nvidia \
            -it --net=host \
-            -v {local path to directory containing trained model}:/data/models \
-            -v {local path to directory containing YCB_Video_Dataset}:/data/YCB_Video_Dataset \
-            -v {local path to directory perch_output}:/data/perch_output \
-            -v {local path to directory model_output}:/data/model_outputs \
-            -v {local path to cloned "perception" repo}:/ros_python3_ws/src/perception perch_debug:latest 
+            -v <local path to directory containing trained model>:/data/models \
+            -v <local path to directory containing YCB_Video_Dataset>:/data/YCB_Video_Dataset \
+            -v <local path to directory perch_output>:/data/perch_output \
+            -v <local path to directory model_output>:/data/model_outputs \
+            -v <local path to cloned "perception" repo>:/ros_python3_ws/src/perception perch_debug:latest 
  ```
 **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
 
