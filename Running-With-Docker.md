@@ -61,9 +61,9 @@ cd /ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 python fat_pose_image.py --config config_docker.yaml
 ```
 
-13. To visualize the poses in RVIZ, make sure ```roscore``` is running outside the docker and ```rviz``` is launched with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
+13. To visualize the poses in RVIZ, make sure ROS-Kinetic is also outside the docker and ```rviz``` is launched outside the Docker with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
 ```
-ln -s /media/aditya/A69AFABA9AFA85D9/Datasets/YCB_Video_Dataset /data
+ln -s <local path to directory containing YCB_Video_Dataset> /data
 ```
 
 14. For running on robot using launch file : 
