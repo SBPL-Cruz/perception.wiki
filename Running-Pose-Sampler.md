@@ -1,7 +1,7 @@
 ## Creating Training and Testing Data
 The data is created by running PERCH 2.0 6Dof flow on the YCB Video Dataset. For now it is for one object at a time only : 
 
-1. Follow the steps in Running-With-Docker [Wiki](https://github.com/SBPL-Cruz/perception/wiki/Running-With-Docker) under "Using Docker Image" to set up PERCH 2.0 and MaskRCNN with Docker (make sure you are able to run Step 12 before going further).
+1. Follow the steps in Running-With-Docker [Wiki](https://github.com/SBPL-Cruz/perception/wiki/Running-With-Docker) under ```Using Docker Image``` to set up PERCH 2.0 and MaskRCNN with Docker (make sure you are able to run Step 12 before going further).
 
 2. Make a new folder outside Docker for storing sampler data : 
 ```
