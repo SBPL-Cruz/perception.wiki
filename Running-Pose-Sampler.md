@@ -25,3 +25,8 @@ python train_classification.py \
   --test_dataset_annotation /data/YCB_Video_Dataset/instances_keyframe_bbox_pose_sampler.json \
   --batchsize 40 --nepoch 50 --render_poses
 ```
+6. Run tensorboard outside Docker to visualize in the browser : 
+```
+cd perch_pose_sampler/utils
+tensorboard --logdir experiments
+```
