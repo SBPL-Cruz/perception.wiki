@@ -27,8 +27,13 @@ docker build -t perch .
 mkdir perch_output
 mkdir model_output
 ```
+7. Download the YCB Video dataset by following the comments [here](https://github.com/yuxng/PoseCNN/issues/81).
 
-7. Run docker by mounting the required folders (replace stuff inside <> by absolute paths) : 
+8. Download the annotations in COCO format from [here](https://drive.google.com/drive/folders/1gsrffucyyBv77hfHwq0d8YCvuGuKP2c8?usp=sharing) and put them in the YCB_Video_Dataset folder download in the previous step.
+
+9. Download the trained MaskRCNN model from [here](https://drive.google.com/drive/folders/1wVFg4KoYdsePuk3J6oHCKrnLRHR0ZPsc?usp=sharing) and put into a trained_models folder.
+
+10. Run docker by mounting the required folders (replace stuff inside <> by absolute paths). **Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```** : 
  ```
  docker run --runtime nvidia \
            -it --net=host \
@@ -38,9 +43,8 @@ mkdir model_output
             -v <local path to directory model_output>:/data/model_outputs \
             -v <local path to cloned "perception" repo>:/ros_python3_ws/src/perception perch_debug:latest 
  ```
-**Depending on your Nvidia toolkit you may have to use ```--gpus all``` instead of ```--runtime nvidia```**
 
-8. Build the workspace (from inside the Docker shell) : 
+11. Build the workspace (from inside the Docker shell) : 
 ```
 source /opt/ros/kinetic/setup.bash
 cd ros_python3_ws/
@@ -48,7 +52,7 @@ catkin init
 catkin build sbpl_perception
 ```
 
-9. Run the code : 
+12. Run the code : 
 ```
 roscore& #skip this if roscore is running outside
 source /ros_python3_ws/devel/setup.bash 
@@ -57,12 +61,12 @@ cd /ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 python fat_pose_image.py --config config_docker.yaml
 ```
 
-10. To visualize the poses in RVIZ, make sure ```roscore``` is running outside the docker and ```rviz``` is launched with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
+13. To visualize the poses in RVIZ, make sure ```roscore``` is running outside the docker and ```rviz``` is launched with the ```perception/sbpl_perception/src/scripts/tools/fat_dataset/rviz.rviz``` config file opened. To let RVIZ get the models for pose markers, make a symbolic link outside docker like so : 
 ```
 ln -s /media/aditya/A69AFABA9AFA85D9/Datasets/YCB_Video_Dataset /data
 ```
 
-11. For running on robot using launch file : 
+14. For running on robot using launch file : 
 ```
 export ROS_MASTER_URI=http://192.168.11.123:11311
 export ROS_IP='192.168.11.23'
