@@ -8,25 +8,39 @@ The data is created by running PERCH 2.0 6Dof flow on the YCB Video Dataset. For
 mkdir -p pose_sampler_data/sugar/test
 mkdir -p pose_sampler_data/sugar/train
 ```
+
 2. Mount the above folder while running Docker to ```/data/pose_sampler_data```. 
-* If you are creating training data, ```config_docker.yaml``` should point to the training COCO annotation file
-* If you are creating test data, ```config_docker.yaml``` should point to the test COCO annotation file
+   * If you are creating training data, ```config_docker.yaml``` should point to the training COCO annotation file
+   * If you are creating test data, ```config_docker.yaml``` should point to the test COCO annotation file
 
 3. Next, check the ```run_ycb_6d``` function in ```fat_pose_image.py``` : 
-* It should be set to run a single required object 
-* If creating training data, the scene range should be 0 to 93
-* If creating test data, the scene range should be 48 to 60
-* The image range can be set as per requirement
+   * It should be set to run a single required object 
+   * If creating training data, the scene range should be 0 to 93
+   * If creating test data, the scene range should be 48 to 60
+   * The image range can be set as per requirement
+
 4. Run the code from inside Docker : 
 ```
 python fat_pose_image.py --config config_docker.yaml
 ```
+
 5. The PERCH C++ code will dump outputs as well as network data in json files in the ```perch_outputs`` folder
 6. Once you are done with running the code, copy the folders corresponding to images from ```perch_outputs`` to required train or test folder. ***Make sure there are no random run folders in ```perch_outputs`` if you are copying everything in the folder **: 
 ```
 cp perch_outputs/* pose_sampler_data/sugar/train
 ```
-7. Once the folders for both train and test are copied, you can run the ```convert_fat_coco.py``` script to convert the data to COCO format which can be used for training the network
+
+7. Once the folders for both train and test are copied, you can run the ```convert_fat_coco.py``` script to convert the data to COCO format which can be used for training the network. The script will go through each pose in each scene and assign a score out of 1 using the cost computed by PERCH. It will also discretize the pose using viewpoints and inplane rotations.
+
+Look for the code section on ```DATASET_TYPE = "ycb_sampler"``` : 
+* Make sure this is the only section set to ```True``` and everything else is set to ```False``` : 
+* For testing, the testing section should be uncommented (Output file : ```instances_keyframe_bbox_pose_sampler```)
+* For training the testing section should be uncommented (Output file : ```instances_train_bbox_pose_sampler```)
+
+8. Run the convert script to create json files containing the annotations in the YCB_Video_Dataset folder: 
+```
+python convert_fat_coco.py
+```
 
 ## Training Network
 Training a pose sampling network using the costs calculated by PERCH 2.0.
