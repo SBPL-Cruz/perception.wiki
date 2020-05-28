@@ -17,7 +17,16 @@ mkdir -p pose_sampler_data/sugar/train
 * If creating training data, the scene range should be 0 to 93
 * If creating test data, the scene range should be 48 to 60
 * The image range can be set as per requirement
-
+4. Run the code from inside Docker : 
+```
+python fat_pose_image.py --config config_docker.yaml
+```
+5. The PERCH C++ code will dump outputs as well as network data in json files in the ```perch_outputs`` folder
+6. Once you are done with running the code, copy the folders corresponding to images from ```perch_outputs`` to required train or test folder. ***Make sure there are no random run folders in ```perch_outputs`` if you are copying everything in the folder **: 
+```
+cp perch_outputs/* pose_sampler_data/sugar/train
+```
+7. Once the folders for both train and test are copied, you can run the ```convert_fat_coco.py``` script to convert the data to COCO format which can be used for training the network
 
 ## Training Network
 Training a pose sampling network using the costs calculated by PERCH 2.0.
