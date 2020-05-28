@@ -1,4 +1,25 @@
-## Pose Sampler
+## Creating Training and Testing Data
+The data is created by running PERCH 2.0 6Dof flow on the YCB Video Dataset. For now it is for one object at a time only : 
+
+1. Follow the steps in Running-With-Docker [Wiki](https://github.com/SBPL-Cruz/perception/wiki/Running-With-Docker) under "Using Docker Image" to set up PERCH 2.0 and MaskRCNN with Docker (make sure you are able to run Step 12 before going further).
+
+2. Make a new folder outside Docker for storing sampler data : 
+```
+mkdir -p pose_sampler_data/sugar/test
+mkdir -p pose_sampler_data/sugar/train
+```
+2. Mount the above folder while running Docker to ```/data/pose_sampler_data```. 
+* If you are creating training data, ```config_docker.yaml``` should point to the training COCO annotation file
+* If you are creating test data, ```config_docker.yaml``` should point to the test COCO annotation file
+
+3. Next, check the ```run_ycb_6d``` function in ```fat_pose_image.py``` : 
+* It should be set to run a single required object 
+* If creating training data, the scene range should be 0 to 93
+* If creating test data, the scene range should be 48 to 60
+* The image range can be set as per requirement
+
+
+## Training Network
 Training a pose sampling network using the costs calculated by PERCH 2.0.
 
 1. Follow the steps in Running-With-Docker [Wiki](https://github.com/SBPL-Cruz/perception/wiki/Running-With-Docker) under "Using Docker Image" to set up PERCH 2.0 and MaskRCNN with Docker.
