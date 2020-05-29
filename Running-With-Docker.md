@@ -11,7 +11,7 @@ docker build -t perch .
 
 2. Pull the latest version of docker image: 
   ```
-  docker pull thecatalyst25/perch_debug:3.0
+  docker pull thecatalyst25/perch_debug:5.0
   ```
 3. Clone this repo which contains the code locally (skip this step if you already have it cloned) : 
   ```
