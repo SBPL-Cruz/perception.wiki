@@ -17,10 +17,12 @@ docker build -t perch .
   ```
   git clone https://github.com/SBPL-Cruz/perception -b gpu_crate_gicp_cuda 
   ```
-4. Clone the fast_gicp repo in the perception folder
+4. Clone the fast_gicp repo in the perception folder. Also install its subdepencies : 
   ```
   cd perception
   git clone https://github.com/SBPL-Cruz/fast_gicp -b gicp_cuda
+  cd fast_gicp
+  git submodule update --init --recursive
   ```
 6. Make directories for storing CNN output and perch output :
 ```
