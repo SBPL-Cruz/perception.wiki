@@ -6,9 +6,9 @@ docker build -t perch .
 ```
 
 ## Using Docker Image
-1. Install Docker using the steps [here](https://github.com/fmidev/smartmet-server/wiki/Setting-up-Docker-and-Docker-Compose-(Ubuntu-16.04-and-18.04.1)) for Ubuntu 16.04
+1. Install Docker using the steps [here](https://github.com/fmidev/smartmet-server/wiki/Setting-up-Docker-and-Docker-Compose-(Ubuntu-16.04-and-18.04.1)) for Ubuntu 16.04. 
 1. Install Nvidia-Docker toolkit for GPU access. Follow steps [here](https://github.com/NVIDIA/nvidia-docker/) (for Docker version > 19) or [here](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) (for Docker version < 19) depending on your Docker version.
-
+1. Upgrade your NVidia drivers to 440.33 which are compatible with CUDA 10.2 used by the code
 2. Pull the latest version of docker image: 
   ```
   docker pull thecatalyst25/perch_debug:5.0
