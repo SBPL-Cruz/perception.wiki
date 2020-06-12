@@ -1,9 +1,3 @@
-## Building Image
-```
-https://github.com/SBPL-Cruz/perception
-cd docker
-docker build -t perch . 
-```
 
 ## Using Docker Image
 1. Install Docker using the steps [here](https://github.com/fmidev/smartmet-server/wiki/Setting-up-Docker-and-Docker-Compose-(Ubuntu-16.04-and-18.04.1)) for Ubuntu 16.04. 
@@ -224,4 +218,11 @@ python convert_fat_coco.py
 5. Test PERCH : 
 ```
 python fat_pose_image.py --config config_conveyor.yaml
+```
+
+## Building Image
+```
+https://github.com/SBPL-Cruz/perception
+cd docker
+docker build -t perch . 
 ```
