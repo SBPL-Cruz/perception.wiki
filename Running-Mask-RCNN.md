@@ -1,4 +1,4 @@
-## Running Mask-RCNN
+## Training (PSC)
 1. Build Docker image:
 ```
 docker build -t maskrcnn_benchmark .
