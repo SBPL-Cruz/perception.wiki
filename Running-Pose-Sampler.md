@@ -24,7 +24,7 @@ mkdir -p pose_sampler_data/sugar/train
 python fat_pose_image.py --config config_docker.yaml
 ```
 
-5. The PERCH C++ code will dump outputs as well as network data in json files in the ```perch_outputs`` folder
+5. The PERCH C++ code will dump outputs as well as network data in json files in the ```perch_outputs``` folder
 6. Once you are done with running the code, copy the folders corresponding to images from ```perch_outputs`` to required train or test folder. ***Make sure there are no random run folders in ```perch_outputs`` if you are copying everything in the folder **: 
 ```
 cp perch_outputs/* pose_sampler_data/sugar/train
