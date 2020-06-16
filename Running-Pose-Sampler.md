@@ -45,7 +45,7 @@ python convert_fat_coco.py
 ## Training Network
 Training a pose sampling network using the costs calculated by PERCH 2.0.
 
-1. Follow the steps in Running-With-Docker [Wiki](https://github.com/SBPL-Cruz/perception/wiki/Running-With-Docker) under "Using Docker Image" to set up PERCH 2.0 and MaskRCNN with Docker.
+1. Follow the steps in Running-With-Docker [Wiki](https://github.com/SBPL-Cruz/perception/wiki/Running-With-Docker) under "Using Docker Image" to set up PERCH 2.0 Docker image.
 
 2. Clone the sampling CNN repo:
 ```
@@ -57,6 +57,8 @@ git clone https://github.com/SBPL-Cruz/perch_pose_sampler
 export PYTHONPATH=$PYTHONPATH:/pose_sampler/
 export PYTHONPATH=$PYTHONPATH:/ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 ```
+5. Download the sampler [test](https://drive.google.com/file/d/16kgWZE8sN-RLRtL6am2MIJDhQ5RAhyVE/view?usp=sharing) and [train](https://drive.google.com/file/d/16kgWZE8sN-RLRtL6am2MIJDhQ5RAhyVE/view?usp=sharing) annotation files into the YCB_Video_Dataset folder in your local area. Note that this annotation file contains scores of 80 viewpoints for every input image that have been calculated based on the cost from PERCH 2.0 runs on these images.
+
 5. Run the training code :
 ```
 # For visualizing poses during training : 
@@ -65,9 +67,9 @@ cd /pose_sampler/utils
 python train_classification.py \
   --dataset /data/YCB_Video_Dataset \
   --dataset_type ycb \
-  --dataset_annotation /data/YCB_Video_Dataset/instances_train_bbox_pose_sampler.json \
-  --test_dataset_annotation /data/YCB_Video_Dataset/instances_keyframe_bbox_pose_sampler.json \
-  --batchsize 40 --nepoch 50 --render_poses
+  --dataset_annotation /data/YCB_Video_Dataset/instances_train_bbox_pose_sampler_80.json \
+  --test_dataset_annotation /data/YCB_Video_Dataset/instances_keyframe_bbox_pose_sampler_80.json \
+  --batchsize 1 --nepoch 50 --render_poses
 ```
 6. Run tensorboard outside Docker to visualize in the browser : 
 ```
