@@ -51,7 +51,8 @@ Training a pose sampling network using the costs calculated by PERCH 2.0.
 ```
 git clone https://github.com/SBPL-Cruz/perch_pose_sampler
 ```
-3. Start the Docker image and mount the cloned folder to Docker at ```/pose_sampler```
+3. Start the Docker image and mount the cloned folder to Docker at ```/pose_sampler``` by adding a ```-v <local path to perch_pose_sampler>:/pose_sampler``` to the Docker run command
+
 4. After getting into the Docker shell, run the following to make sure all Python modules are in the ```PYTHONPATH``` :
 ```
 export PYTHONPATH=$PYTHONPATH:/pose_sampler/
@@ -71,7 +72,7 @@ python train_classification.py \
   --test_dataset_annotation /data/YCB_Video_Dataset/instances_keyframe_bbox_pose_sampler_80.json \
   --batchsize 1 --nepoch 50 --render_poses
 ```
-6. Run tensorboard outside Docker to visualize in the browser : 
+6. Run tensorboard outside Docker to visualize in the browser. If tensorboard is not installed outside, you can install it by ```pip install tensorboard``` : 
 ```
 cd perch_pose_sampler/utils
 tensorboard --logdir experiments
