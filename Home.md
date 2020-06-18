@@ -1,5 +1,10 @@
-Welcome to the perception wiki!
+Welcome to the PERCH wiki!
 
-Wikis being updated as of now : 
-* Running With Docker
-* Running Pose Sampler
+Follow these Wikis as per requirement :
+* [Running With Docker](Running-With-Docker) : Use it to setup the Docker image and run various datasets with the help of the Python scripts
+* [Running on Robot](Running-on-Robot) : Once the Docker image is setup, you can follow this wiki to test the code with bagfiles and then on a real robot if needed
+
+  
+Current Research :
+* [Generating Datasets](Generating-Datasets) : Use this to generated labelled dataset of objects on a conveyor
+* [Running Pose Sampler](Running-Pose-Sampler) : Steps to generate labelled data for learning a pose sampler and training a pose sampler
