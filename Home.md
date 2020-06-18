@@ -1,4 +1,4 @@
-Welcome to the PERCH wiki!
+Welcome to the PERCH 2.0 wiki!
 
 Follow these Wikis as per requirement :
 * [Running With Docker](Running-With-Docker) : Use it to setup the Docker image and run various datasets with the help of the Python scripts
