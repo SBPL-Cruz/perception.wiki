@@ -15,7 +15,7 @@ git clone https://github.com/SBPL-Cruz/perch_pose_sampler
 export PYTHONPATH=$PYTHONPATH:/pose_sampler/
 export PYTHONPATH=$PYTHONPATH:/ros_python3_ws/src/perception/sbpl_perception/src/scripts/tools/fat_dataset
 ```
-5. Download the sampler [test](https://drive.google.com/file/d/16kgWZE8sN-RLRtL6am2MIJDhQ5RAhyVE/view?usp=sharing) and [train](https://drive.google.com/file/d/16kgWZE8sN-RLRtL6am2MIJDhQ5RAhyVE/view?usp=sharing) annotation files into the YCB_Video_Dataset folder in your local area. Note that this annotation file contains scores of 80 viewpoints for every input image that have been calculated based on the cost from PERCH 2.0 runs on these images.
+5. Download the sampler [test](https://drive.google.com/file/d/16kgWZE8sN-RLRtL6am2MIJDhQ5RAhyVE/view?usp=sharing) and [train](https://drive.google.com/file/d/1v_LHU17NsVfyzoITDqRcsizi_wXUR9jB/view?usp=sharing) annotation files into the YCB_Video_Dataset folder in your local area. Note that this annotation file contains scores of 80 viewpoints for every input image that have been calculated based on the cost from PERCH 2.0 runs on these images.
 
 5. Run the training code :
 ```
