@@ -33,7 +33,7 @@ Follow this section to setup the Docker image, GPU drivers and GPU access from i
     ```
     docker run --runtime nvidia \
               -it --net=host \
-                -v <local path to directory containing trained model>:/data/models \
+                -v <local path to directory containing trained_models>:/data/models \
                 -v <local path to directory containing your datasets>:/data/YCB_Video_Dataset \
                 -v <local path to directory perch_output>:/data/perch_output \
                 -v <local path to directory model_output>:/data/model_outputs \
