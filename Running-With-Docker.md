@@ -73,7 +73,7 @@ Follow this section to setup the Docker image, GPU drivers and GPU access from i
     python fat_pose_image.py --config config_docker.yaml
     ```
 
-6. You can check the output in the perch_output folder created earlier or on RVIZ (note that the fixed frame in RVIZ should be set to ```camera``` for this experiment).
+6. You can check the output in the ```perch_output``` folder created earlier or on RVIZ (note that the fixed frame in RVIZ should be set to ```camera``` for this experiment).
 
 7. Config files that can be modified as per requirement :
     ```
