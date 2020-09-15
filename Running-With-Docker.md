@@ -58,13 +58,15 @@ Follow this section to setup the Docker image, GPU drivers and GPU access from i
 ### Running 6-DOF : YCB_Video_Dataset
 1. Download the YCB Video dataset by following the comments [here](https://github.com/yuxng/PoseCNN/issues/81) to your local datasets folder
 
-2. Download the annotations in COCO format from [here](https://drive.google.com/drive/folders/1gsrffucyyBv77hfHwq0d8YCvuGuKP2c8?usp=sharing) and put them in the YCB_Video_Dataset folder download in the previous step.
+2. Download the YCB Video object models from this link the place the downloaded models folder into the YCB_Video_Dataset folder.
 
-3. Download the trained MaskRCNN model from [here](https://drive.google.com/drive/folders/1wVFg4KoYdsePuk3J6oHCKrnLRHR0ZPsc?usp=sharing) and put into your local trained_models folder.
+3. Download the annotations in COCO format from [here](https://drive.google.com/drive/folders/1gsrffucyyBv77hfHwq0d8YCvuGuKP2c8?usp=sharing) and put them in the YCB_Video_Dataset folder download in the previous step.
 
-4. Run the Docker image and build the code.
+4. Download the trained MaskRCNN model from [here](https://drive.google.com/drive/folders/1wVFg4KoYdsePuk3J6oHCKrnLRHR0ZPsc?usp=sharing) and put into your local trained_models folder.
+
+5. Run the Docker image and build the code.
   
-5. Run the code from inside Docker : 
+6. Run the code from inside Docker : 
     ```
     roscore& #skip this if roscore is running outside
     source /ros_python3_ws/devel/setup.bash 
@@ -73,9 +75,9 @@ Follow this section to setup the Docker image, GPU drivers and GPU access from i
     python fat_pose_image.py --config config_docker.yaml
     ```
 
-6. You can check the output in the ```perch_output``` folder created earlier or on RVIZ (note that the fixed frame in RVIZ should be set to ```camera``` for this experiment).
+7. You can check the output in the ```perch_output``` folder created earlier or on RVIZ (note that the fixed frame in RVIZ should be set to ```camera``` for this experiment).
 
-7. Config files that can be modified as per requirement :
+8. Config files that can be modified as per requirement :
     ```
     # Contains settings related to segmentation model used and annotation file being used
     <local path to perception repo>/sbpl_perception/src/scripts/tools/config_docker.yaml
