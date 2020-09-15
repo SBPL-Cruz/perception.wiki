@@ -5,7 +5,7 @@ It is recommended that before running on the robot, you should test the setup us
 1. Download the bagfile from this [link](https://drive.google.com/file/d/1EVYREHvi0hW8DoMpVaNeMC9ruxYtm0aV/view?usp=sharing) and put it in a local folder.
 2. Running this bagfile requires YCB Video object models. If you don't have the YCB Video Dataset already downloaded :
    * Create a folder YCB_Video_Dataset in your local dataset folder. 
-   * Download the YCB Video object models from this [link](https://drive.google.com/file/d/1gmcDD-5bkJfcMKLZb3zGgH_HUFbulQWu/view) the place the downloaded models folder into the YCB_Video_Dataset follder.
+   * Download the YCB Video object models from this [link](https://drive.google.com/drive/folders/1FI1AxIFFphm6mf3eKdigfdQaUqIFjL89?usp=sharing) the place the downloaded models folder into the YCB_Video_Dataset follder.
 3. Create a visualization directory ```<local path to perception repo>/sbpl_perception/visualization``` to store the outputs.
 4. Run the Docker image and build the code. 
 5. Launch the PERCH 2.0 ROS node that listens for the topics from the rosbag : 
