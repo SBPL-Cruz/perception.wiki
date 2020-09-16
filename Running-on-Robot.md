@@ -1,7 +1,7 @@
 
 It is recommended that before running on the robot, you should test the setup using one of the bag file methods below
 
-### YCB 3-DOF bag file
+### YCB 3-DOF PR2 bag file
 1. Download the bagfile from this [link](https://drive.google.com/file/d/1EVYREHvi0hW8DoMpVaNeMC9ruxYtm0aV/view?usp=sharing) and put it in a local folder.
 2. Running this bagfile requires YCB Video object models. If you don't have the YCB Video Dataset already downloaded :
    * Create a folder YCB_Video_Dataset in your local dataset folder. 
