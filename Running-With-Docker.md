@@ -37,7 +37,7 @@ Follow this section to setup the Docker image, GPU drivers and GPU access from i
                 -v <local path to directory containing your datasets>:/data/YCB_Video_Dataset \
                 -v <local path to directory perch_output>:/data/perch_output \
                 -v <local path to directory model_output>:/data/model_outputs \
-                -v <local path to cloned "perception" repo>:/ros_python3_ws/src/perception perch_debug:latest 
+                -v <local path to cloned "perception" repo>:/ros_python3_ws/src/perception thecatalyst25/perch_debug:5.0
     ```
 
 9. Build the workspace (from inside the Docker shell). The workspace needs to rebuilt every time the Docker image is run  : 
