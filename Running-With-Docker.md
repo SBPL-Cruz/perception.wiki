@@ -13,7 +13,7 @@ Follow this section to setup the Docker image, GPU drivers and GPU access from i
     ```
 5. Clone this repo which contains the code locally (skip this step if you already have it cloned) : 
     ```
-    git clone https://github.com/SBPL-Cruz/perception -b gpu_crate_gicp_cuda 
+    git clone https://github.com/SBPL-Cruz/perception
     ```
 6. Clone the ```fast_gicp``` repo in the perception folder. Also clone its submodules : 
     ```
